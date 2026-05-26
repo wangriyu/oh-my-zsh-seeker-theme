@@ -15,7 +15,11 @@ function _virtualenv_prompt_info {
 }
 
 function _git_prompt_info {
-    [[ -n $(whence git_prompt_info) ]] && git_prompt_info
+    if [[ -n $(whence _omz_git_prompt_info) ]]; then
+        _omz_git_prompt_info
+    elif [[ -n $(whence git_prompt_info) ]]; then
+        git_prompt_info
+    fi
 }
 
 function _hg_prompt_info {
